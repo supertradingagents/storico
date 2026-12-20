@@ -1,0 +1,18 @@
+# Copia questo file in .forgejo/workflows/sicurezza.yml del progetto. I controlli veri stanno in Aequolab/pipeline
+# (bin/sicurezza), uguali per tutti: qui non si cambia niente.
+name: sicurezza
+# Qui scrivono programmi automatici (~80 commit al giorno): niente controllo a ogni push,
+# ma ogni notte, a ogni PR e a mano.
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+jobs:
+  sicurezza:
+    runs-on: sicurezza
+    steps:
+      - name: Controlli di sicurezza comuni
+        run: sicurezza
+        env:
+          TOKEN: ${{ github.token }}
